@@ -6,6 +6,7 @@ import EditTasksModal from "../components/EditTasksModal.jsx";
 import { logout } from "../services/authService.js";
 import AIAssistantMenu from "../components/AIAssistantMenu.jsx";
 import ThemeToggle from "../components/ThemeToggle.jsx";
+import TaskCalendar from "../components/TaskCalendar.jsx";
 import {
   createTask,
   deleteTask,
@@ -43,6 +44,7 @@ export default function DashboardPage() {
   const [isMovingTasks, setIsMovingTasks] = useState(false);
   const [dragOverStatus, setDragOverStatus] = useState(null);
   const [selectedTaskIds, setSelectedTaskIds] = useState([]);
+  const [isCalendarView, setIsCalendarView] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -271,6 +273,13 @@ export default function DashboardPage() {
           <div className="flex flex-wrap items-center gap-3">
             <ThemeToggle />
             <button
+              type="button"
+              onClick={() => setIsCalendarView((current) => !current)}
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2 font-medium text-slate-700 hover:bg-slate-100"
+            >
+              {isCalendarView ? "Task board" : "Calendar"}
+            </button>
+            <button
               onClick={() => {
                 setFormError("");
                 setIsCreateModalOpen(true);
@@ -339,6 +348,8 @@ export default function DashboardPage() {
 
         {isLoading ? (
           <p className="text-slate-600">Loading your tasks…</p>
+        ) : isCalendarView ? (
+          <TaskCalendar tasks={tasks} />
         ) : (
           <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {taskColumns.map((column) => {
